@@ -31,6 +31,10 @@ def show(request, id):
     template_data['reviews'] = reviews
     return render(request, 'movies/show.html', {'template_data' : template_data})
 
+def my_reviews(request):
+    reviews = Review.objects.filter(user=request.user).order_by('-date')
+    return render(request, 'movies/my_reviews.html', {'reviews': reviews})
+
 @login_required
 def create_review(request, id):
     if request.method == 'POST' and request.POST['comment'] != '':

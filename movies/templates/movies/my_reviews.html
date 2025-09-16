@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>My Reviews</h2>
+  <hr>
+  {% for review in reviews %}
+    <div class="card p-3 mb-2">
+      <p>{{ review.comment }}</p>
+      <small>
+        Movie: {{ review.movie.name }} <br>
+        Date: {{ review.date }}
+      </small>
+      <p>Karma: {{ review.karma }}</p>
+      <a href="{% url 'movies.show' id=review.movie.id %}" class="btn btn-dark btn-sm mt-2">
+        View Movie
+      </a>
+    </div>
+  {% empty %}
+    <p>You haven’t written any reviews yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
